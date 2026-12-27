@@ -1,0 +1,11 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: git ls-files -z '*.sh' | xargs -0 shellcheck
+      - run: docker compose -f compose/docker-compose.prod.yml config --quiet
+        env:
+          MSSQL_SA_PASSWORD: ciOnly123

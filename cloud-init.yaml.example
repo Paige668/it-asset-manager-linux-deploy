@@ -1,0 +1,10 @@
+#cloud-config
+users:
+  - default            # keep this, or "multipass shell" stops working
+  - name: deploy
+    groups: [sudo]
+    shell: /bin/bash
+    lock_passwd: true  # no password, SSH key only
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAA...your-public-key

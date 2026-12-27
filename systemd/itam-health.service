@@ -1,0 +1,8 @@
+[Unit]
+Description=IT Asset Manager health check
+After=nginx.service itam.service
+
+[Service]
+Type=oneshot
+User=deploy
+ExecStart=/opt/itam/deploy/scripts/healthcheck.sh

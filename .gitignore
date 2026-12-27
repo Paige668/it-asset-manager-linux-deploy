@@ -1,0 +1,5 @@
+.env
+*.pem
+cloud-init.yaml
+notes.md
+.DS_Store

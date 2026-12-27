@@ -1,0 +1,17 @@
+[Unit]
+Description=IT Asset Manager (Docker Compose stack)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=deploy
+WorkingDirectory=/opt/itam/deploy/compose
+ExecStart=/usr/bin/docker compose --env-file /opt/itam/.env -f docker-compose.prod.yml up -d
+ExecStop=/usr/bin/docker compose --env-file /opt/itam/.env -f docker-compose.prod.yml down
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target
