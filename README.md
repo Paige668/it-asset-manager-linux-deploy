@@ -15,7 +15,7 @@ ufw allows ports 22, 80 and 443 only. SSH accepts keys only, and root cannot log
 
 ## Test results
 
-Measured on 28 December 2026 on a virtual machine with 4 CPUs and 6 GB of memory.
+Measured on 28 and 29 December 2026 on a virtual machine with 4 CPUs and 6 GB of memory.
 
 | Test | Result |
 |---|---|
@@ -23,8 +23,8 @@ Measured on 28 December 2026 on a virtual machine with 4 CPUs and 6 GB of memory
 | Stop the API container | The health check fails with `FAIL api` and `OK web`; both are OK after the container is started |
 | Connect from another machine | 22, 80 and 443 open; 8080 (API) and 1433 (database) not reachable |
 | SSH as root, or without a key | `Permission denied (publickey)` |
-| Run `bootstrap.sh` on a second machine (4 GB) | Working deployment in about 25 minutes, mostly downloads |
-| Run `bootstrap.sh` again on that machine | Under a minute; no container restarted, data and password unchanged |
+| Run `bootstrap.sh` on a second machine (4 GB) | Working deployment in 22.5 minutes, mostly downloads |
+| Run `bootstrap.sh` again on that machine | 22 seconds; no container restarted, data unchanged |
 
 [docs/networking.md](docs/networking.md) has the network checks in detail: DNS, listening ports, TLS, and how a published Docker port bypasses ufw.
 
@@ -75,6 +75,7 @@ To remove everything: `multipass delete itam && multipass purge`, then delete th
 | `nginx/itam.conf` | HTTPS, HTTP redirect, static files and the `/api` proxy |
 | `systemd/` | Starts the stack at boot and runs the health check |
 | `scripts/healthcheck.sh` | Checks the website and the API, including its database |
+| `scripts/ssh-report.sh` | Counts refused SSH logins by address; run it with `sudo`, for example `sudo scripts/ssh-report.sh 24` for the last 24 hours |
 | `.env.example` | The one secret the stack needs; `bootstrap.sh` generates it |
 
 ## Design decisions
